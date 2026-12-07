@@ -32,7 +32,7 @@ spec:
               cpu: "200m"
           volumeMounts:
             - name: pvc1
-              mountPath: /var/lib/mysql
+              mountPath: /usr/share/nginx/html/
   volumeClaimTemplates:
     - metadata:
         name: pvc1
