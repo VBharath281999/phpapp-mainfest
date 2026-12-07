@@ -32,11 +32,11 @@ spec:
             memory: "256Mi"
             cpu: "200m"        
         volumeMounts:
-          - name: pvc-1
+          - name: pvc1
             mountPath: /var/lib/mysql 
       volumeClaimTemplates: 
         - metadata:
-            name: pvc-1
+            name: pvc1
           spec:
             accessModes:
               - ReadWriteOnce
