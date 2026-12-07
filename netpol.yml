@@ -1,38 +1,19 @@
----
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
-metadata: 
+metadata:
   name: bankapp-allow-nginx
   namespace: default
 spec:
   podSelector:
     matchLabels:
-      app: nginx
+      app: bankapp
   policyTypes:
-    - Ingress    
-    - Egress
+    - Ingress
   ingress:
-    -from:
-       - namespaceSelector:
-           matchLabels:
-             kubernetes.io/metadata.name: ingress-nginx     
-         podSelector:     
-           matchLabels: 
-             kubernetes.io/metadata.name: ingress-nginx
-           ports: 
-             - port: 80
-
-  egress: 
-    - to:
-        - podSelector:
-            matchLabels:
-              app: app-database
-          ports:
-            - port: 3306     
-    - to: 
+    - from:
         - namespaceSelector:
             matchLabels:
-              kubernetes.io/metadata.name: kube-system
-            ports:
-              - port: 53
-                protocol: UDP 
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 80
