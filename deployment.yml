@@ -1,36 +1,35 @@
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: myapp
   namespace: default
-  spec:
-    replicas: 2
-    selector:
-      matchLabels:
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
         app: nginx
-    template:
-      metadata:
-        labels:
-          app: nginx
-      spec:
-        containers:
+    spec:
+      containers:
         - name: cont1
           image: vbharath281999/phpapp:appimage
           ports:
             - containerPort: 80
-        #configmap Integrations
+          # configmap Integrations
           envFrom:
             - configMapRef:
-              name: bankapp-config
-        #Resource Quota:
+                name: bankapp-config
+          # Resource Quota:
           resources:
             requests:
               memory: "128Mi"
               cpu: "100m"
             limits:
               memory: "256Mi"
-              cpu: "200m " 
+              cpu: "200m"
           livenessProbe:
             httpGet:
               path: /
