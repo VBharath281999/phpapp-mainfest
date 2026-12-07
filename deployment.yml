@@ -15,7 +15,7 @@ metadata:
           app: myapp
       spec:
         containers:
-        - name: cont1
+        - name: myapp
           image: vbharath281999/phpapp:appimage
           ports:
             - containerPort: 80
